@@ -30,20 +30,24 @@ ASSETS.mkdir(exist_ok=True)
 AXES = [
     "% On-Time\nTraining",
     "Training\nRank",
+    "Practice\nRate",
     "Qualification\nRank",
     "Qualification\nDepth",
     "Qualification\nRecency",
     "Human\nError",
     "Quality\nConversations",
     "Attendance",
+    "Tenure",
 ]
 
 N = len(AXES)
 
 GROUPS = {
     "Training":      {"indices": [0, 1],    "color": "#5294E2"},   # blue
-    "Qualification": {"indices": [2, 3, 4], "color": "#34C77E"},   # green
-    "Performance":   {"indices": [5, 6, 7], "color": "#F5B041"},   # amber
+    "Productivity":  {"indices": [2],       "color": "#A87FE0"},   # violet
+    "Qualification": {"indices": [3, 4, 5], "color": "#34C77E"},   # green
+    "Performance":   {"indices": [6, 7],    "color": "#F5B041"},   # amber
+    "Continuity":   {"indices": [8, 9],    "color": "#4DC9C9"},   # teal
 }
 
 # Map each axis index → its group color
@@ -56,9 +60,9 @@ for grp_name, grp in GROUPS.items():
 # Percentile ranks 0–100 (higher = better on every axis)
 
 PROFILES = {
-    "Employee E-2847":   [72, 68, 31, 44, 28, 63, 71, 88],
-    "Department Avg":    [61, 58, 52, 55, 50, 55, 60, 75],
-    "Global Avg":        [55, 55, 55, 55, 55, 55, 55, 70],
+    "Employee E-2847":   [72, 68, 36, 31, 44, 28, 63, 71, 88, 45],
+    "Department Avg":    [61, 58, 53, 52, 55, 50, 55, 60, 75, 55],
+    "Global Avg":        [55, 55, 55, 55, 55, 55, 55, 55, 70, 55],
 }
 
 PROFILE_STYLES = {
